@@ -1,0 +1,50 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  detail: string;
+  rating?: number;
+  delay?: string;
+  animate?: string;
+}
+
+const { quote, name, detail, rating = 5, delay = '0', animate = '' } = Astro.props;
+---
+
+<div
+  data-animate={animate || undefined}
+  data-delay={delay}
+  class="bg-[var(--color-cream)] border border-[var(--color-border)] p-8 flex flex-col relative group hover:border-[var(--color-gold)] transition-colors duration-300"
+>
+  <!-- Quote mark -->
+  <div class="absolute top-6 right-8 font-[var(--font-serif)] text-6xl leading-none text-[var(--color-gold-light)] select-none" aria-hidden="true">
+    "
+  </div>
+
+  <!-- Stars -->
+  <div class="flex gap-1 mb-5">
+    {Array.from({ length: rating }).map(() => (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--color-gold)" stroke="var(--color-gold)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+    ))}
+  </div>
+
+  <!-- Quote -->
+  <p class="font-[var(--font-serif)] text-lg text-[var(--color-stone)] font-light italic leading-relaxed flex-1 mb-8">
+    "{quote}"
+  </p>
+
+  <!-- Author -->
+  <div class="flex items-center gap-3 pt-5 border-t border-[var(--color-border)]">
+    <div class="w-9 h-9 rounded-full bg-[var(--color-gold-light)] flex items-center justify-center shrink-0">
+      <span class="font-[var(--font-serif)] text-sm text-[var(--color-gold)] font-medium">
+        {name.charAt(0)}
+      </span>
+    </div>
+    <div>
+      <p class="text-sm font-medium text-[var(--color-stone)] font-[var(--font-sans)]">{name}</p>
+      <p class="text-xs text-[var(--color-warm)] font-[var(--font-sans)] mt-0.5">{detail}</p>
+    </div>
+  </div>
+</div>

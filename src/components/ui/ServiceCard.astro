@@ -1,0 +1,46 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  duration: string;
+  price: string;
+  delay?: string;
+  animate?: string;
+}
+
+const { icon, title, description, duration, price, delay = '0', animate = '' } = Astro.props;
+---
+
+<div
+  data-animate={animate || undefined}
+  data-delay={delay}
+  class="group bg-[var(--color-card)] border border-[var(--color-border)] p-8 hover:border-[var(--color-gold)] hover:bg-[var(--color-cream)] transition-all duration-300 flex flex-col"
+>
+  <!-- Icon -->
+  <div class="w-12 h-12 mb-6 text-[var(--color-gold)] group-hover:scale-110 transition-transform duration-300">
+    <Fragment set:html={icon} />
+  </div>
+
+  <!-- Title -->
+  <h3 class="font-[var(--font-serif)] text-xl text-[var(--color-stone)] font-medium mb-3 leading-snug">
+    {title}
+  </h3>
+
+  <!-- Description -->
+  <p class="text-sm text-[var(--color-warm)] font-[var(--font-sans)] font-light leading-relaxed flex-1 mb-6">
+    {description}
+  </p>
+
+  <!-- Footer -->
+  <div class="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
+    <div class="flex items-center gap-1.5 text-[var(--color-warm)]">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span class="text-xs font-[var(--font-sans)] tracking-wide">{duration}</span>
+    </div>
+    <span class="font-[var(--font-serif)] text-lg text-[var(--color-gold)] font-medium">{price}</span>
+  </div>
+</div>

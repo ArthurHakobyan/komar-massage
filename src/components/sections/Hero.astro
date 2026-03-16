@@ -1,0 +1,138 @@
+---
+---
+
+<section
+  id="uvod"
+  class="relative min-h-screen flex items-center bg-[var(--color-cream)] overflow-hidden pt-20"
+>
+  <!-- Background decorative elements -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    aria-hidden="true"
+  >
+    <!-- Large faint circle -->
+    <div
+      class="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full border border-[var(--color-gold-light)] opacity-40"
+    ></div>
+    <div
+      class="absolute -top-16 -right-16 w-[420px] h-[420px] rounded-full border border-[var(--color-gold-light)] opacity-30"
+    ></div>
+    <!-- Bottom left accent -->
+    <div
+      class="absolute bottom-0 -left-24 w-[360px] h-[360px] rounded-full bg-[var(--color-gold-light)] opacity-20 blur-3xl"
+    ></div>
+    <!-- Dot grid -->
+    <div class="absolute top-1/2 right-8 md:right-24 -translate-y-1/2 grid grid-cols-6 gap-3 opacity-20">
+      {Array.from({ length: 36 }).map(() => (
+        <div class="w-1 h-1 rounded-full bg-[var(--color-gold)]"></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6 w-full grid md:grid-cols-2 gap-12 md:gap-20 items-center py-16 md:py-0">
+
+    <!-- Text Content -->
+    <div>
+      <!-- Tag -->
+      <div class="hero-tag inline-flex items-center gap-2 mb-6">
+        <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+        <span
+          class="text-xs tracking-[0.25em] uppercase text-[var(--color-gold)] font-[var(--font-sans)]"
+        >
+          Profesionální masáže Brno
+        </span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="hero-title font-[var(--font-serif)] text-[3.2rem] md:text-[4.4rem] font-light leading-[1.1] text-[var(--color-stone)] mb-6">
+        Masáže pro<br />
+        <span class="italic text-[var(--color-gold)]">tělo i mysl</span>
+      </h1>
+
+      <!-- Divider line -->
+      <div class="hero-line w-16 h-px bg-[var(--color-gold)] mb-6 origin-left"></div>
+
+      <!-- Subheading -->
+      <p class="hero-sub text-base md:text-lg text-[var(--color-warm)] font-[var(--font-sans)] font-light leading-relaxed max-w-md mb-10">
+        Dopřejte si profesionální masérskou péči, která uvolní napětí, obnoví energii
+        a navrátí vašemu tělu rovnováhu.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta flex flex-col sm:flex-row gap-4">
+        <a
+          href="#kontakt"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--color-stone)] text-[var(--color-cream)] text-sm tracking-widest uppercase font-[var(--font-sans)] hover:bg-[var(--color-gold)] transition-colors duration-300"
+        >
+          Rezervovat termín
+          <!-- Arrow icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a
+          href="#sluzby"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-[var(--color-border)] text-[var(--color-stone-light)] text-sm tracking-widest uppercase font-[var(--font-sans)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-all duration-300"
+        >
+          Naše služby
+        </a>
+      </div>
+    </div>
+
+    <!-- Right column – decorative card -->
+    <div class="hero-badge hidden md:flex flex-col items-center justify-center">
+      <div class="relative w-full max-w-sm mx-auto">
+        <!-- Main card -->
+        <div class="bg-[var(--color-card)] p-10 border border-[var(--color-border)] relative">
+          <!-- Top accent line -->
+          <div class="absolute top-0 left-8 right-8 h-px bg-[var(--color-gold)]"></div>
+
+          <!-- Icon -->
+          <div class="mb-6 flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full border border-[var(--color-gold-light)] flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/>
+                <line x1="10" y1="1" x2="10" y2="4"/>
+                <line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="font-[var(--font-serif)] text-xl text-center text-[var(--color-stone)] font-light italic mb-2">
+            "Vaše pohoda je moje poslání"
+          </p>
+          <p class="text-center text-xs text-[var(--color-warm)] tracking-widest uppercase font-[var(--font-sans)]">
+            — Tomas Komar
+          </p>
+
+          <!-- Stats -->
+          <div class="mt-8 pt-8 border-t border-[var(--color-border)] grid grid-cols-3 gap-4 text-center">
+            <div>
+              <p class="font-[var(--font-serif)] text-2xl text-[var(--color-gold)] font-medium">8+</p>
+              <p class="text-[0.65rem] text-[var(--color-warm)] tracking-wider uppercase mt-0.5 font-[var(--font-sans)]">let praxe</p>
+            </div>
+            <div class="border-x border-[var(--color-border)]">
+              <p class="font-[var(--font-serif)] text-2xl text-[var(--color-gold)] font-medium">500+</p>
+              <p class="text-[0.65rem] text-[var(--color-warm)] tracking-wider uppercase mt-0.5 font-[var(--font-sans)]">klientů</p>
+            </div>
+            <div>
+              <p class="font-[var(--font-serif)] text-2xl text-[var(--color-gold)] font-medium">6</p>
+              <p class="text-[0.65rem] text-[var(--color-warm)] tracking-wider uppercase mt-0.5 font-[var(--font-sans)]">technik</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offset shadow card -->
+        <div class="absolute -bottom-3 -right-3 w-full h-full border border-[var(--color-gold-light)] -z-10"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-cta absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+    <span class="text-[0.6rem] tracking-[0.25em] uppercase text-[var(--color-warm)] font-[var(--font-sans)]">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-[var(--color-warm)] to-transparent opacity-40"></div>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+---
+import ServiceCard from '../ui/ServiceCard.astro';
+
+const services = [
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+      <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+      <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+    </svg>`,
+    title: 'Klasická relaxační masáž',
+    description: 'Tradiční švédská technika pro celkové uvolnění svalů a mysli. Ideální pro první návštěvu i pravidelnou péči.',
+    duration: '60 min',
+    price: '900 Kč',
+    delay: '0',
+    animate: '',
+  },
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+    </svg>`,
+    title: 'Sportovní masáž',
+    description: 'Zaměřena na regeneraci po fyzické zátěži, uvolnění přetížených svalových skupin a prevenci zranění.',
+    duration: '60 min',
+    price: '1 000 Kč',
+    delay: '100',
+    animate: '',
+  },
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>`,
+    title: 'Hloubková tkáňová masáž',
+    description: 'Intenzivní technika zaměřená na hlubší vrstvy svalové tkáně. Efektivní při chronických bolestech a napětí.',
+    duration: '60 min',
+    price: '1 100 Kč',
+    delay: '200',
+    animate: '',
+  },
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 2h4v3h-4z"/>
+      <path d="M9 5h6l1 3H8z"/>
+      <rect x="7" y="8" width="10" height="12" rx="2"/>
+      <path d="M12 12c-1.5 0-2.5 1-2.5 2.5S10.5 17 12 17s2.5-1 2.5-2.5S13.5 12 12 12z"/>
+      <path d="M12 12v-1"/>
+    </svg>`,
+    title: 'Aromaterapeutická masáž',
+    description: 'Kombinace jemné masážní techniky s přírodními esenciálními oleji. Hluboká relaxace pro tělo i smysly.',
+    duration: '75 min',
+    price: '1 200 Kč',
+    delay: '300',
+    animate: '',
+  },
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>`,
+    title: 'Masáž zad a šíje',
+    description: 'Cílená péče o oblast zad, ramen a krční páteře. Rychlá úleva od bolesti způsobené sezením u počítače.',
+    duration: '30 min',
+    price: '600 Kč',
+    delay: '400',
+    animate: '',
+  },
+  {
+    icon: `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 8v4l3 3"/>
+    </svg>`,
+    title: 'Reflexologie chodidel',
+    description: 'Stimulace reflexních zón na chodidlech, které odpovídají jednotlivým orgánům a systémům těla.',
+    duration: '45 min',
+    price: '800 Kč',
+    delay: '500',
+    animate: '',
+  },
+];
+---
+
+<section id="sluzby" class="py-24 md:py-32 bg-[var(--color-cream)]">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mb-16 md:mb-20" data-animate data-delay="0">
+      <div class="inline-flex items-center gap-3 mb-5">
+        <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+        <span class="text-xs tracking-[0.25em] uppercase text-[var(--color-gold)] font-[var(--font-sans)]">
+          Co nabízím
+        </span>
+        <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+      </div>
+      <h2 class="font-[var(--font-serif)] text-[2.6rem] md:text-[3.2rem] font-light text-[var(--color-stone)] leading-tight">
+        Naše Služby
+      </h2>
+      <p class="mt-4 text-[var(--color-warm)] font-[var(--font-sans)] font-light max-w-xl mx-auto leading-relaxed">
+        Vyberte si z nabídky masérských technik přizpůsobených vašim potřebám. Každá procedura je přizpůsobena individuálně.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service) => (
+        <ServiceCard
+          icon={service.icon}
+          title={service.title}
+          description={service.description}
+          duration={service.duration}
+          price={service.price}
+          delay={service.delay}
+          animate={service.animate}
+        />
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="text-center mt-14" data-animate data-delay="200">
+      <p class="text-sm text-[var(--color-warm)] font-[var(--font-sans)] mb-5">
+        Nevíte si rady s výběrem? Rádi vám poradíme.
+      </p>
+      <a
+        href="#kontakt"
+        class="inline-flex items-center gap-2 text-sm tracking-widest uppercase font-[var(--font-sans)] text-[var(--color-gold)] border-b border-[var(--color-gold)] pb-0.5 hover:text-[var(--color-stone)] hover:border-[var(--color-stone)] transition-colors duration-200"
+      >
+        Kontaktujte nás
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

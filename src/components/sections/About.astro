@@ -1,0 +1,110 @@
+---
+const qualifications = [
+  'Certifikovaný masér s 8 lety praxe',
+  'Absolvent Masérské školy v Praze',
+  'Specializace na sportovní a terapeutické masáže',
+  'Pravidelné vzdělávání v nových technikách',
+  'Člen České asociace masérů',
+];
+---
+
+<section id="o-mne" class="py-24 md:py-32 bg-[var(--color-card)]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 md:gap-20 items-center">
+
+      <!-- Left: Visual Block -->
+      <div class="relative" data-animate="left">
+        <!-- Main decorative block -->
+        <div class="relative max-w-sm md:max-w-none">
+          <div class="bg-[var(--color-cream)] border border-[var(--color-border)] p-10 md:p-12">
+            <!-- Top ornament -->
+            <div class="absolute top-0 left-0 right-0 flex justify-center">
+              <div class="w-24 h-px bg-[var(--color-gold)]"></div>
+            </div>
+
+            <!-- Large serif letter / monogram -->
+            <div class="mb-8 text-center">
+              <span
+                class="font-[var(--font-serif)] text-[7rem] leading-none text-[var(--color-gold-light)] select-none"
+                aria-hidden="true"
+              >
+                TK
+              </span>
+            </div>
+
+            <div class="text-center border-t border-[var(--color-border)] pt-8">
+              <p class="font-[var(--font-serif)] text-2xl text-[var(--color-stone)] font-medium">
+                Tomas Komar
+              </p>
+              <p class="text-xs tracking-[0.2em] uppercase text-[var(--color-gold)] mt-1 font-[var(--font-sans)]">
+                Certifikovaný masér
+              </p>
+            </div>
+          </div>
+          <!-- Shadow offset -->
+          <div class="absolute -bottom-3 -right-3 w-full h-full border border-[var(--color-gold-light)] -z-10"></div>
+        </div>
+
+        <!-- Floating stat cards -->
+        <div class="absolute -right-4 md:-right-10 top-1/4 bg-[var(--color-stone)] text-[var(--color-cream)] p-5 shadow-xl">
+          <p class="font-[var(--font-serif)] text-3xl text-[var(--color-gold)] font-medium">8+</p>
+          <p class="text-xs tracking-widest uppercase font-[var(--font-sans)] mt-0.5 opacity-70">let praxe</p>
+        </div>
+      </div>
+
+      <!-- Right: Text Content -->
+      <div data-animate="right">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+          <span class="text-xs tracking-[0.25em] uppercase text-[var(--color-gold)] font-[var(--font-sans)]">
+            O mně
+          </span>
+        </div>
+
+        <h2 class="font-[var(--font-serif)] text-[2.6rem] md:text-[3rem] font-light text-[var(--color-stone)] leading-tight mb-6">
+          Váš terapeut<br />
+          <span class="italic text-[var(--color-gold)]">Tomas Komar</span>
+        </h2>
+
+        <p class="text-[var(--color-warm)] font-[var(--font-sans)] font-light leading-relaxed mb-5">
+          Jsem certifikovaný masér s více než 8 lety zkušeností v oblasti masérství
+          a tělesné terapie. Mou vášní je pomáhat lidem zbavit se bolesti, stresu
+          a napětí skrze sílu dotyku.
+        </p>
+
+        <p class="text-[var(--color-warm)] font-[var(--font-sans)] font-light leading-relaxed mb-10">
+          Každý klient je pro mě jedinečný — přizpůsobuji techniku i intenzitu masáže
+          tak, aby co nejlépe odpovídala vašim potřebám a zdravotnímu stavu.
+          Mým cílem je, abyste odešli nejen uvolnění, ale i nabití novou energií.
+        </p>
+
+        <!-- Qualifications -->
+        <ul class="space-y-3 mb-10">
+          {qualifications.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 shrink-0 w-4 h-4 flex items-center justify-center border border-[var(--color-gold)] text-[var(--color-gold)]">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span class="text-sm text-[var(--color-stone-light)] font-[var(--font-sans)] leading-relaxed">
+                {item}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#kontakt"
+          class="inline-flex items-center gap-2 px-8 py-3.5 bg-[var(--color-stone)] text-[var(--color-cream)] text-sm tracking-widest uppercase font-[var(--font-sans)] hover:bg-[var(--color-gold)] transition-colors duration-300"
+        >
+          Domluvit schůzku
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

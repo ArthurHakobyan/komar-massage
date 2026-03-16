@@ -1,0 +1,90 @@
+---
+import TestimonialCard from '../ui/TestimonialCard.astro';
+
+const testimonials = [
+  {
+    quote: 'Tomas je naprosto skvělý masér. Po první návštěvě jsem se zbavila bolesti zad, která mě trápila měsíce. Přístup je velmi profesionální a zároveň přátelský.',
+    name: 'Markéta Horáková',
+    detail: 'Pravidelná klientka',
+    rating: 5,
+    delay: '0',
+    animate: '',
+  },
+  {
+    quote: 'Sportovní masáž po maratonu byla přesně to, co jsem potřeboval. Rychlá regenerace a perfektní znalost svalových skupin. Doporučuji všem sportovcům.',
+    name: 'Jakub Procházka',
+    detail: 'Amatérský běžec',
+    rating: 5,
+    delay: '150',
+    animate: '',
+  },
+  {
+    quote: 'Hloubková masáž pomohla s mou chronickou bolestí šíje. Tomas přesně věděl, kde je problém, a po sérii procedur se výrazně zlepšil můj stav.',
+    name: 'Jana Nováková',
+    detail: 'Stálá klientka',
+    rating: 5,
+    delay: '300',
+    animate: '',
+  },
+];
+---
+
+<section id="reference" class="py-24 md:py-32 bg-[var(--color-cream)]">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mb-16 md:mb-20" data-animate>
+      <div class="inline-flex items-center gap-3 mb-5">
+        <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+        <span class="text-xs tracking-[0.25em] uppercase text-[var(--color-gold)] font-[var(--font-sans)]">
+          Co říkají klienti
+        </span>
+        <span class="w-8 h-px bg-[var(--color-gold)]"></span>
+      </div>
+      <h2 class="font-[var(--font-serif)] text-[2.6rem] md:text-[3.2rem] font-light text-[var(--color-stone)] leading-tight">
+        Reference
+      </h2>
+      <p class="mt-4 text-[var(--color-warm)] font-[var(--font-sans)] font-light max-w-xl mx-auto leading-relaxed">
+        Přečtěte si, co o mých službách říkají spokojení klienti.
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+      {testimonials.map((t) => (
+        <TestimonialCard
+          quote={t.quote}
+          name={t.name}
+          detail={t.detail}
+          rating={t.rating}
+          delay={t.delay}
+          animate={t.animate}
+        />
+      ))}
+    </div>
+
+    <!-- Trust Bar -->
+    <div
+      class="mt-16 border-t border-b border-[var(--color-border)] py-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+      data-animate
+      data-delay="200"
+    >
+      <div>
+        <p class="font-[var(--font-serif)] text-3xl text-[var(--color-gold)] font-medium">500+</p>
+        <p class="text-xs text-[var(--color-warm)] tracking-widest uppercase mt-1 font-[var(--font-sans)]">spokojených klientů</p>
+      </div>
+      <div>
+        <p class="font-[var(--font-serif)] text-3xl text-[var(--color-gold)] font-medium">8+</p>
+        <p class="text-xs text-[var(--color-warm)] tracking-widest uppercase mt-1 font-[var(--font-sans)]">let zkušeností</p>
+      </div>
+      <div>
+        <p class="font-[var(--font-serif)] text-3xl text-[var(--color-gold)] font-medium">6</p>
+        <p class="text-xs text-[var(--color-warm)] tracking-widest uppercase mt-1 font-[var(--font-sans)]">masérských technik</p>
+      </div>
+      <div>
+        <p class="font-[var(--font-serif)] text-3xl text-[var(--color-gold)] font-medium">4.9</p>
+        <p class="text-xs text-[var(--color-warm)] tracking-widest uppercase mt-1 font-[var(--font-sans)]">průměrné hodnocení</p>
+      </div>
+    </div>
+  </div>
+</section>
